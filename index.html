@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TreeSweeper · GEDCOM Cleanup</title><meta name="description" content="A private genealogy cleanup companion for Family Tree Maker"><style>
+:root{--forest:#173d2e;--green:#286745;--green2:#3b8055;--mint:#e7f1e8;--bg:#f5f7f2;--white:#fff;--ink:#213228;--muted:#657369;--border:#dbe3d9;--amber:#946c27;--shadow:0 3px 14px #183d2b08}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;font-size:15px;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;border:0;min-height:36px;padding:8px 13px;font-weight:600;white-space:nowrap}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #57a46d;outline-offset:2px}.primary{background:var(--green);color:#fff;border:1px solid var(--green)}.primary:hover{background:#1d5336}.outline{background:white;border:1px solid var(--border);color:var(--green)}.outline:hover{background:var(--mint)}.linkbtn{background:none;color:var(--green);padding:4px 0;min-height:28px;text-decoration:underline;text-underline-offset:3px}.full{width:100%}header{background:var(--forest);color:white;display:flex;justify-content:space-between;align-items:center;padding:18px max(24px,calc((100vw - 1500px)/2));gap:15px}.brand{display:flex;gap:12px;align-items:center}.logo{font-size:26px;background:#f3f8ec;border-radius:12px;width:46px;height:46px;display:grid;place-items:center}.brand h1{font-size:26px;letter-spacing:-1px;margin:0;font-weight:730}.brand p{margin:3px 0 0;color:#c6decd;font-size:13px}.head-right{display:flex;gap:18px;align-items:center}.head-right .primary{background:#e4f1d9;color:#173d2e;border-color:#e4f1d9}.privacy{font-size:13px;color:#c6decd}main{max-width:1500px;margin:auto;padding:28px 24px 18px}.welcome{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:24px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.45px;color:var(--green2);margin:0 0 8px}.welcome h2{font-size:28px;letter-spacing:-.9px;margin:0 0 7px}.welcome p,.rule-head p{color:var(--muted);margin:0;line-height:1.5}.file-status{background:#fff;border:1px solid var(--border);padding:9px 12px;border-radius:30px;font-size:13px;white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#aebdb1;margin-right:8px}.dot.live{background:#4c9d5d}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:25px}.metric{border:1px solid var(--border);border-radius:12px;background:#fff;padding:18px 16px;box-shadow:var(--shadow);min-height:125px;display:flex;flex-direction:column;gap:9px}.metric>span{font-weight:600;font-size:14px;color:var(--muted)}.metric strong{font-size:31px;font-weight:750;letter-spacing:-1px;color:var(--forest);line-height:1}.metric small{font-size:12px;color:var(--muted);margin-top:auto}.metric.progress{background:#e8f1e5;border-color:#cedfca}.bar{height:7px;background:#c9ddc9;border-radius:10px;overflow:hidden}.bar div{height:100%;width:0;background:#2e794b;border-radius:10px;transition:width .2s}.workspace{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}.workspace>aside,.work,.ask{background:white;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}aside{padding:16px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}h3{font-size:17px;margin:0}.subtle{font-size:12px;color:var(--muted)}nav{display:grid;gap:3px;margin-bottom:15px}.nav-btn{background:#fff;color:var(--ink);justify-content:space-between;text-align:left;white-space:normal;font-size:14px;font-weight:500;padding:10px;border-radius:7px}.nav-btn.active{background:var(--mint);color:var(--green);font-weight:700}.nav-btn:hover{background:#f1f6ef}.nav-btn .count{color:var(--muted);font-size:12px;font-weight:650;margin-left:4px;font-variant-numeric:tabular-nums}.import-card{margin-top:20px;border-top:1px solid var(--border);padding-top:17px}.import-card summary{cursor:pointer;list-style:none}.import-card summary::after{content:'⌄';float:right;color:var(--green)}.import-card p{font-size:13px;line-height:1.5;color:var(--muted)}.last{font-size:12px;line-height:1.4;margin-bottom:12px;overflow-wrap:anywhere;color:var(--forest)}.tiny{font-size:12px!important}.backup{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}.backup button{font-size:12px}.work{min-height:520px;overflow:hidden}.rule-head{display:flex;justify-content:space-between;align-items:start;padding:23px 22px 18px;gap:10px}.rule-head h2,.ask h2{font-size:23px;margin:0 0 6px;letter-spacing:-.4px}.rule-head p{font-size:14px}.tabs{display:flex;border-bottom:1px solid var(--border);padding:0 22px;gap:12px;overflow:auto}.tabs button{background:transparent;color:var(--muted);border-radius:0;border-bottom:3px solid transparent;font-size:14px;padding:11px 4px;min-height:44px}.tabs button.selected{color:var(--green);border-color:var(--green)}.tabs span{font-size:11px;margin-left:2px;background:#eef2ec;border-radius:10px;padding:2px 6px}.toolbar{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:14px 22px}.search{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:7px;padding:6px 10px;flex:1;max-width:430px;color:var(--muted);font-size:20px}.search input{border:0;outline:none;width:100%;font-size:14px;padding:4px 0}.toolbar>label:last-child{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}select,input{border:1px solid var(--border);border-radius:6px;padding:8px;background:#fff;color:var(--ink);min-width:0}select{font-size:14px}.table-wrap{overflow:auto;min-height:320px}table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}th{background:#f3f6f1;color:var(--muted);padding:11px 12px;font-size:12px;font-weight:750;letter-spacing:.15px}th:first-child,td:first-child{padding-left:22px;width:30%}th:nth-child(2){width:19%}th:last-child{width:128px}td{padding:13px 12px;border-bottom:1px solid #edf1eb;vertical-align:top;font-size:14px;overflow-wrap:anywhere}td strong{font-weight:650;color:var(--forest)}td small{font-size:12px;color:var(--muted);display:block;margin-top:4px;line-height:1.45}.detail{line-height:1.45}.badge{font-size:11px;color:var(--green);background:#e9f0e4;border-radius:4px;padding:3px 5px;display:inline-block;margin-bottom:5px}.check{border:1px solid #cbdacb;color:var(--green);background:#fff;font-size:12px;min-height:30px;padding:6px 9px}.check.done{background:#e8f3e5}.status-note{color:var(--muted);font-size:12px}.empty{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:310px;padding:30px}.empty-icon{font-size:34px;background:#f1f6ec;border-radius:50%;width:72px;height:72px;display:grid;place-items:center;margin-bottom:14px}.empty h3{font-size:21px}.empty p{color:var(--muted);max-width:350px;line-height:1.5;margin:10px 0 18px}.empty .linkbtn{margin-top:9px;font-size:13px}.table-foot{display:flex;justify-content:space-between;align-items:center;padding:13px 22px;color:var(--muted);font-size:13px;gap:8px}.table-foot button{font-size:13px;min-height:32px}.ask{display:flex;align-items:start;gap:16px;margin-top:20px;padding:22px}.ask-icon{background:#dcebd7;color:#2b6b45;border-radius:10px;width:44px;height:44px;display:grid;place-items:center;font-size:24px;flex-shrink:0}.ask-main{flex:1}.ask p{color:var(--muted);line-height:1.5;font-size:14px;margin:0 0 14px}.ask form{display:flex;gap:8px;max-width:720px}.ask input{flex:1;padding:10px 12px}.examples{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.examples button{font-size:12px;background:#f1f5ef;color:var(--green);min-height:27px;padding:5px 9px}.answer{margin-top:9px!important;color:var(--green)!important}footer{font-size:12px;text-align:center;color:var(--muted);padding:18px 0}footer button{font-size:12px;margin-left:6px}dialog{max-width:min(560px,95vw);width:100%;border:1px solid var(--border);border-radius:14px;padding:24px;color:var(--ink);box-shadow:0 18px 70px #0003}dialog::backdrop{background:#10291dcc}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog-head h2{margin:0;font-size:23px}.close{font-size:25px;color:var(--muted);background:none;padding:0 8px}dialog p{font-size:14px;color:var(--muted);line-height:1.5}dialog label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;margin-top:12px}dialog input,dialog select{width:100%}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}#toast{position:fixed;bottom:20px;right:20px;max-width:420px;padding:14px 18px;color:#fff;background:var(--forest);border-radius:9px;box-shadow:0 5px 24px #0003;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}#toast.visible{opacity:1}@media(max-width:1000px){.metrics{grid-template-columns:repeat(3,1fr)}.workspace{grid-template-columns:230px minmax(0,1fr)}.toolbar{flex-wrap:wrap}.table-wrap table{min-width:520px}}@media(max-width:720px){header{padding:14px}.privacy{display:none}.brand p{display:none}.brand h1{font-size:23px}main{padding:16px 12px}.welcome{align-items:start;flex-direction:column}.file-status{max-width:100%}.welcome h2{font-size:24px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:12px;min-height:105px}.metric.progress{grid-column:span 2}.workspace{grid-template-columns:1fr}.workspace aside nav{grid-template-columns:repeat(2,minmax(0,1fr))}.rule-head{padding:16px}.tabs{padding:0 12px}.toolbar{padding:12px}.ask{padding:14px;gap:10px}.ask-icon{display:none}.ask form{flex-wrap:wrap}.ask form input{min-width:180px}.table-foot{padding:10px 12px}}
+
+.ask-top{border:1px solid var(--border);border-radius:10px;background:#fff;margin:0 0 18px;box-shadow:var(--shadow)}.ask-top summary{cursor:pointer;display:flex;align-items:center;gap:9px;font-weight:650;padding:12px 16px;list-style:none;color:var(--forest)}.ask-top summary::after{content:"⌄";margin-left:auto}.ask-mini{color:var(--green2)}.ask-top .subtle{font-weight:400}.ask-top .ask{border:0;border-top:1px solid var(--border);border-radius:0;box-shadow:none;margin:0}.ask-top[open] summary::after{content:"⌃"}
+
+</style></head><body>
+<header><div class="brand"><div class="logo">🌿</div><div><h1>TreeSweeper</h1><p>Your Family Tree Maker cleanup companion</p></div></div><div class="head-right"><span class="privacy">🔒 Local data only</span><button class="primary" id="uploadTop">Import GEDCOM</button></div></header>
+<main><section class="welcome"><div><h2>GEDCOM cleanup dashboard</h2><p id="treeInfo">Import your GEDCOM to find opportunities to improve your family tree.</p></div><div class="file-status"><span class="dot"></span><span id="fileStatus">No GEDCOM loaded</span></div></section>
+<section class="metrics" aria-label="Problem statistics">
+<div class="metric"><span>People in tree</span><strong id="people">—</strong><small id="familyCount">Awaiting GEDCOM</small></div>
+<div class="metric"><span>Open for review</span><strong id="open">—</strong><small>Current cleanup items</small></div>
+<div class="metric"><span>Marked complete</span><strong id="done">—</strong><small>Awaiting GEDCOM verification</small></div>
+<div class="metric"><span>No longer detected</span><strong id="clear">—</strong><small>Since previous imports</small></div>
+<div class="metric progress"><span>Current review progress</span><strong id="percent">—</strong><div class="bar"><div id="bar"></div></div><small id="progressText">Your progress will appear here</small></div></section>
+<details class="ask-top"><summary><span class="ask-mini">✦</span> Ask a data question <span class="subtle">Local search &amp; custom lists</span></summary><section class="ask"><div class="ask-icon">✦</div><div class="ask-main"><div class="eyebrow">DATA QUESTIONS</div><h2>Find something specific</h2><p>Use plain-language shortcuts for built-in checks, or create a precise custom list using filters. This local search is not connected to live ChatGPT.</p><form id="askForm"><input id="question" placeholder="e.g. burial facts without sources" aria-label="Question about your data"><button class="primary">Find list</button></form><div class="examples"><button data-q="places without County">Places without County</button><button data-q="burial facts without sources">Unsourced burials</button><button data-q="names with underscores">Names with underscores</button></div><p id="answer" class="answer" aria-live="polite"></p></div></section></details><div class="workspace"><aside><div class="section-head"><h3>Cleanup lists</h3><span class="subtle" id="ruleCount"></span></div><nav id="categories"></nav><button class="outline full" id="customBtn">＋ Create custom list</button><details class="import-card" open><summary><b>GEDCOM update</b></summary><p>Export your updated tree from FTM, then re-import to check your corrections.</p><div id="lastImport" class="last">No file imported yet</div><button class="primary full" id="uploadSide">Choose GEDCOM</button><input type="file" accept=".ged,.gedcom,text/plain" id="file" hidden><p class="tiny">UTF-8 recommended. Your tree stays in this browser.</p><div class="backup"><button id="backup" class="linkbtn">Back up progress</button><button id="restore" class="linkbtn">Restore backup</button><input hidden type="file" id="backupFile" accept=".json"></div></details></aside>
+<section class="work"><div class="rule-head"><div><div class="eyebrow" id="groupName">CLEANUP QUEUE</div><h2 id="ruleTitle">All cleanup items</h2><p id="ruleDescription">Select a list to focus your review, then make corrections in FTM.</p></div><button id="export" class="outline">Export CSV</button></div>
+<div class="tabs" id="tabs"><button data-status="open" class="selected">Open <span id="tabOpen">0</span></button><button data-status="complete">Completed <span id="tabComplete">0</span></button><button data-status="absent">No longer detected <span id="tabAbsent">0</span></button><button data-status="all">All</button></div>
+<div class="toolbar"><label class="search"><span>⌕</span><input id="search" placeholder="Search person, place or fact" autocomplete="off"></label><label>Sort <select id="sort"><option value="name">Person A–Z</option><option value="surname">Surname A–Z</option><option value="type">Cleanup type</option><option value="place">Place A–Z</option></select></label></div>
+<div class="table-wrap"><table><thead><tr><th>Person / family</th><th>Fact</th><th>Cleanup detail</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty"><div class="empty-icon">🌱</div><h3>Ready when you are</h3><p>Upload a GEDCOM from Family Tree Maker to generate your first cleanup lists.</p><button id="emptyUpload" class="primary">Import your tree</button><button id="demo" class="linkbtn">Try with fictional sample data</button></div></div>
+<div class="table-foot"><span id="range">0 items</span><div><button class="outline" id="prev">Previous</button><button class="outline" id="next">Next</button></div></div>
+</section></div>
+
+<footer>TreeSweeper reads your GEDCOM without changing it. Make all edits in FTM. <button id="help" class="linkbtn">How verification works</button></footer>
+</main>
+<dialog id="customDialog"><form id="customForm"><div class="dialog-head"><h2>Create a custom list</h2><button type="button" class="close" data-close="customDialog">×</button></div><p>Build a repeatable rule for your GEDCOM, then keep track of corrections just like the built-in lists.</p><label>List name<input id="customName" required placeholder="e.g. Johnson County burials"></label><div class="form-row"><label>Search within<select id="scope"><option value="fact">Facts</option><option value="person">People</option></select></label><label>Fact type (optional)<input id="fact" placeholder="e.g. Burial"></label></div><div class="form-row"><label>Field<select id="field"><option value="place">Place</option><option value="person">Name</option><option value="date">Fact date</option><option value="birth">Birth date</option><option value="death">Death date</option><option value="val">Fact value</option></select></label><label>Condition<select id="op"><option value="contains">Contains</option><option value="notContains">Does not contain (nonblank)</option><option value="equals">Equals</option><option value="blank">Is blank</option><option value="before">Year before</option><option value="after">Year after</option><option value="noSource">Has no source citation</option><option value="noSpouse">Has no family-as-spouse link</option></select></label></div><label>Value<input id="term" placeholder="Text or year"></label><div class="dialog-actions"><button type="button" class="outline" data-close="customDialog">Cancel</button><button class="primary">Save list</button></div></form></dialog>
+<dialog id="helpDialog"><div class="dialog-head"><h2>How verification works</h2><button class="close" data-close="helpDialog">×</button></div><p><b>Open:</b> a rule currently detects this record.</p><p><b>Completed:</b> you marked it corrected in FTM, but the currently loaded GEDCOM still contains it. Re-import after exporting from FTM.</p><p><b>No longer detected:</b> the matching item was not found in the newest GEDCOM. This may mean it was corrected, removed, renamed, or its identifier changed. It is not proof of a correction.</p><p>Matching uses stable GEDCOM identifiers when available and record details. Import exports from the same tree. Progress is stored in this browser; back it up before clearing browser data or changing devices. Findings are review candidates, not definitive errors.</p><p>The County check includes international places and places not expected to contain a county. Source checks look for direct GEDCOM citations; attached notes or indirect sources are not counted.</p><button class="primary" data-close="helpDialog">Got it</button></dialog>
+<div id="toast" role="status" aria-live="polite"></div><script>
+const RULES=[
+['county','Places without “County”','Location','Review place spellings and county formatting. Every nonblank place without the whole word County is included.'],
+['source','Facts without sources','Sources','Facts with no direct, nonblank source citation. Includes family facts and individual events.'],
+['spouse','Missing spouse','Relationships','Family records with a marriage event or children, but one parent or partner is missing. Not everyone without a spouse is an error.'],
+['underscore','Names with underscores','Names','Individual name fields containing an underscore.'],
+['name','Missing name','Names','Individuals with no usable name.'],
+['birth','Missing birth date','Dates','Individuals without a recorded birth date.'],
+['death','Death before birth','Dates','Birth and death years are in an impossible order.'],
+['duplicate','Possible duplicate people','Names','Same normalized name and birth year; review before merging.'],
+['url','URL in citation text','Sources','Source citations containing an HTTP URL in text or notes, but no direct web address field.']
+];
+const FACTS=new Set('ADOP ANUL BAPM BARM BASM BIRT BLES BURI CENS CHR CHRA CONF CREM DEAT DIV DIVF DSCR EDUC EMIG ENGA EVEN FCOM GRAD IDNO IMMI MARB MARC MARL MARR MARS NATI NATU NCHI NMR OCCU ORDN PROB PROP RELI RESI RETI SSN TITL WILL FACT CAST'.split(' '));
+const LABELS={BIRT:'Birth',DEAT:'Death',BURI:'Burial',MARR:'Marriage',RESI:'Residence',CENS:'Census',OCCU:'Occupation',CHR:'Christening',BAPM:'Baptism',DIV:'Divorce',IMMI:'Immigration',EMIG:'Emigration',EVEN:'Event',FACT:'Fact',NAME:'Name',CREM:'Cremation',EDUC:'Education',PROB:'Probate',WILL:'Will',MIL:'Military',_MILT:'Military'};
+const label=t=>LABELS[t]||t.replace(/^_/,'').toLowerCase().replace(/^./,c=>c.toUpperCase());
+const children=(n,t)=>n?.children.filter(x=>x.tag===t)||[];
+const value=(n,t)=>children(n,t)[0]?.value||'';
+const clean=s=>String(s||'').replace(/\//g,' ').replace(/\s+/g,' ').trim();
+const year=s=>String(s||'').match(/\b\d{4}\b/)?.[0]||'';
+const norm=s=>String(s||'').toLowerCase().trim().replace(/\s+/g,' ');
+function parseGedcom(raw){
+ let roots=[],stack=[],invalid=0;
+ for(let line of raw.replace(/^\uFEFF/,'').split(/\r\n|\n|\r/)){
+  if(!line.trim())continue;
+  let m=line.match(/^(\d+)\s+(?:(@[^@]+@)\s+)?([\w_]+)(?:\s+(.*))?$/);
+  if(!m){invalid++;continue}
+  let level=+m[1],n={id:m[2]||'',tag:m[3].toUpperCase(),value:m[4]||'',children:[]};
+  if(level===0)roots.push(n);else if(stack[level-1])stack[level-1].children.push(n);else {invalid++;continue}
+  stack[level]=n;stack.length=level+1;
+ }
+ let individuals=roots.filter(n=>n.tag==='INDI'), fams=roots.filter(n=>n.tag==='FAM');
+ if(!individuals.length)throw Error('No individual records found. Choose a GEDCOM exported from FTM.');
+ let people=individuals.map(n=>{let b=value(children(n,'BIRT')[0],'DATE'),d=value(children(n,'DEAT')[0],'DATE');let name=clean(value(n,'NAME'));return {id:n.id,name:name||'(Unnamed person)',birth:b,death:d,identity:value(n,'_UID')||value(n,'UID')||value(n,'_FSFTID')||JSON.stringify([n.id,norm(name),b]),spouse:children(n,'FAMS').map(x=>x.value),n}});
+ let map=new Map(people.map(p=>[p.id,p]));
+ const allText=n=>[n.value,...n.children.filter(x=>!['WWW','URL','_URL'].includes(x.tag)).map(allText)].join(' ');
+ let entities=[],issues=[],keys=new Map();
+ function push(rule,e,detail,signature=''){
+  const base=JSON.stringify([rule,e.identity,e.tag,e.date,e.place,e.val,signature]);const count=(keys.get(base)||0)+1;keys.set(base,count);
+  issues.push({key:base+'#'+count,rule,person:e.person,birth:e.birth,death:e.death,ref:e.ref,tag:e.tag,date:e.date,place:e.place,detail});
+ }
+ function fact(n,p,ownerRef,identity,personName){
+  let tag=n.tag,date=value(n,'DATE'),place=value(n,'PLAC'),val=n.value;
+  let type=value(n,'TYPE'),e={identity,person:personName||p?.name||'(Unknown family)',birth:p?.birth||'',death:p?.death||'',ref:ownerRef,tag:type&&['FACT','EVEN'].includes(tag)?type:label(tag),date,place,val,source:children(n,'SOUR').some(s=>s.value.trim()||s.children.length),kind:'fact'};
+  entities.push(e);
+  if(place.trim()&&!/\bcounty\b/i.test(place))push('county',e,place);
+  if(!e.source)push('source',e,[date,place,val].filter(Boolean).join(' · ')||'No citation attached');
+  children(n,'SOUR').forEach(s=>{let t=allText(s);let urls=t.match(/https?:\/\/[^\s]+/ig);let web=s.children.some(x=>['WWW','URL','_URL','_WEB','_WEBADDRESS'].includes(x.tag)&&x.value.trim());if(urls&&!web)push('url',e,urls.join(' · '),s.value+' '+urls.join(' '))});
+ }
+ function isFact(n){return FACTS.has(n.tag)||n.tag.startsWith('_')&&(n.children.some(x=>['DATE','PLAC','TYPE','SOUR'].includes(x.tag)));}
+ for(let p of people){
+  let e={identity:p.identity,person:p.name,birth:p.birth,death:p.death,ref:p.id,tag:'Person',date:'',place:'',val:'',kind:'person',spouse:p.spouse.length>0};entities.push(e);
+  let names=children(p.n,'NAME');if(p.name==='(Unnamed person)')push('name',e,'No recorded name');
+  for(let n of names)if(n.value.includes('_'))push('underscore',e,n.value,n.value);
+  if(!p.birth)push('birth',e,'Birth date is blank');
+  if(year(p.birth)&&year(p.death)&&+year(p.death)<+year(p.birth))push('death',e,p.birth+' – '+p.death);
+  for(let n of p.n.children)if(isFact(n))fact(n,p,p.id,p.identity);
+ }
+ for(let f of fams){
+  let h=map.get(value(f,'HUSB')),w=map.get(value(f,'WIFE')),p=h||w,personName=[h?.name,w?.name].filter(Boolean).join(' & ')||'(Unknown family)';
+  let identity=JSON.stringify([f.id,h?.identity||'',w?.identity||'']);
+  let e={identity,person:personName,birth:p?.birth||'',death:p?.death||'',ref:f.id,tag:'Family',date:'',place:'',val:'',kind:'family'};
+  if((!h||!w)&&(children(f,'CHIL').length||children(f,'MARR').length))push('spouse',e,(!h&&!w?'Both partners missing':!h?'Husband / partner missing':'Wife / partner missing')+' · '+children(f,'CHIL').length+' child record(s)');
+  for(let n of f.children)if(isFact(n))fact(n,p,f.id,identity,personName);
+ }
+ let duplicates=new Map();
+ for(let p of people){if(!year(p.birth)||p.name==='(Unnamed person)')continue;let k=norm(p.name)+'|'+year(p.birth);if(!duplicates.has(k))duplicates.set(k,[]);duplicates.get(k).push(p)}
+ for(let group of duplicates.values())if(group.length>1)for(let p of group)push('duplicate',{identity:p.identity,person:p.name,birth:p.birth,death:p.death,ref:p.id,tag:'Person',date:'',place:'',val:''},group.length+' people share this name and birth year');
+ return {issues,entities,people:people.length,families:fams.length,facts:entities.filter(e=>e.kind==='fact').length,invalid,encoding:value(roots.find(x=>x.tag==='HEAD'),'CHAR')};
+}
+function customMatches(rule,entities){
+ let term=norm(rule.term), occurrences=new Map();
+ return entities.filter(e=>{
+  if(rule.scope==='fact'&&e.kind!=='fact'||rule.scope==='person'&&e.kind!=='person')return false;
+  if(rule.fact&&norm(e.tag)!==norm(rule.fact))return false;
+  let v=norm(e[rule.field]);switch(rule.op){case 'contains':return v.includes(term);case 'notContains':return !!v&&!v.includes(term);case 'blank':return !v;case 'equals':return v===term;case 'before':return !!year(v)&&+year(v)<+term;case 'after':return !!year(v)&&+year(v)>+term;case 'noSource':return e.kind==='fact'&&!e.source;case 'noSpouse':return e.kind==='person'&&!e.spouse;default:return false;}
+ }).map(e=>{let k=JSON.stringify([rule.id,e.identity,e.tag,e.date,e.place,e.val]);let i=(occurrences.get(k)||0)+1;occurrences.set(k,i);return {key:k+'#'+i,rule:rule.id,person:e.person,birth:e.birth,death:e.death,ref:e.ref,tag:e.tag,date:e.date,place:e.place,detail:[e.date,e.place,e.val].filter(Boolean).join(' · ')||String(e[rule.field]||'Matches rule')};});
+}
+if(typeof module!=='undefined')module.exports={parseGedcom,customMatches,RULES};
+
+</script><script>
+const $=id=>document.getElementById(id);
+const initial=()=>({data:null,history:{},custom:[],file:null,demo:false});
+let state=initial(),active='all',status='open',page=0,limit=35,displayed=[],saveChain=Promise.resolve(),db;
+const number=n=>n.toLocaleString();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ruleList=()=>[...RULES,...state.custom.map(r=>[r.id,r.name,'Custom',r.description||'Your saved custom cleanup rule.'])];
+const ruleFor=id=>ruleList().find(x=>x[0]===id);
+let toastTimer;
+function toast(s){$('toast').textContent=s;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),4500)}
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('treesweeper-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('workbench');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function load(){return new Promise((res,rej)=>{let r=db.transaction('workbench').objectStore('workbench').get('state');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function save(){if(!db||state.demo)return;saveChain=saveChain.catch(()=>{}).then(()=>new Promise((res,rej)=>{let t=db.transaction('workbench','readwrite');t.objectStore('workbench').put(state,'state');t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})).catch(()=>toast('Could not save progress. Export a backup before leaving this page.'))}
+function current(){return state.data?[...state.data.issues,...state.custom.flatMap(r=>customMatches(r,state.data.entities))]:[]}
+function reconcile(items,previous=[]){
+ const now=new Date().toISOString(), next=new Set(items.map(i=>i.key));
+ for(let i of previous)if(!next.has(i.key)){let h=state.history[i.key]||{};state.history[i.key]={...h,item:i,absent:true,absentAt:now};}
+ for(let i of items){let h=state.history[i.key];if(h?.absent){state.history[i.key]={...h,item:i,absent:false,complete:false,reopenedAt:now}}}
+}
+function allRows(){let cur=current();let keys=new Set(cur.map(i=>i.key));return [...cur.map(i=>({...i,status:state.history[i.key]?.complete?'complete':'open'})),...Object.values(state.history).filter(h=>h.absent&&h.item&&!keys.has(h.item.key)&&ruleFor(h.item.rule)).map(h=>({...h.item,status:'absent'}))]}
+function setText(id,t){$(id).textContent=t}
+function render(){
+ let rows=allRows(),data=state.data,cur=rows.filter(r=>r.status!=='absent');
+ let open=cur.filter(r=>r.status==='open').length,done=cur.length-open,abs=rows.length-cur.length;
+ for(let [id,v] of [['people',data?.people],['open',open],['done',done],['clear',abs]])setText(id,data?number(v):'—');
+ setText('familyCount',data?number(data.families)+' families · '+number(data.facts)+' facts':'Awaiting GEDCOM');
+ let pct=cur.length?Math.round(100*done/cur.length):0;setText('percent',data?pct+'%':'—');$('bar').style.width=pct+'%';setText('progressText',data?number(done)+' of '+number(cur.length)+' current items reviewed':'Your progress will appear here');
+ setText('treeInfo',state.file?(state.demo?'Fictional sample tree · progress is not saved':state.file.name):'Import your GEDCOM to find opportunities to improve your family tree.');
+ setText('fileStatus',state.file?(state.demo?'Sample mode':'GEDCOM loaded'):'No GEDCOM loaded');document.querySelector('.dot').classList.toggle('live',!!data);
+ setText('lastImport',state.file?state.file.name+' · '+new Date(state.file.date).toLocaleString():'No file imported yet');
+ setText('ruleCount',ruleList().length+' checks');
+ let counts={};for(let r of rows)if(r.status==='open')counts[r.rule]=(counts[r.rule]||0)+1;
+ $('categories').innerHTML=[['all','All cleanup items'],...ruleList()].map(r=>'<button class="nav-btn '+(active===r[0]?'active':'')+'" data-rule="'+esc(r[0])+'"><span>'+esc(r[1])+'</span><span class="count">'+(data?number(r[0]==='all'?open:counts[r[0]]||0):'—')+'</span></button>').join('');
+ let rule=ruleFor(active);setText('groupName',rule?rule[2].toUpperCase():'CLEANUP QUEUE');setText('ruleTitle',rule?.[1]||'All cleanup items');setText('ruleDescription',rule?.[3]||'Select a list to focus your review, then make corrections in FTM.');
+ let filtered=rows.filter(i=>active==='all'||i.rule===active);
+ for(let [id,s] of [['tabOpen','open'],['tabComplete','complete'],['tabAbsent','absent']])setText(id,number(filtered.filter(x=>x.status===s).length));
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('selected',b.dataset.status===status));
+ let q=norm($('search').value);
+ displayed=filtered.filter(r=>(status==='all'||r.status===status)&&(!q||norm([r.person,r.birth,r.death,r.tag,r.place,r.detail,r.ref,ruleFor(r.rule)?.[1]].join(' ')).includes(q)));
+ let sort=$('sort').value, last=n=>n.trim().split(/\s+/).at(-1)||'';
+ displayed.sort((a,b)=> (sort==='surname'?last(a.person).localeCompare(last(b.person)):sort==='type'?a.rule.localeCompare(b.rule):sort==='place'?(a.place||'').localeCompare(b.place||''):0)||a.person.localeCompare(b.person)||a.tag.localeCompare(b.tag));
+ page=Math.max(0,Math.min(page,Math.ceil(displayed.length/limit)-1));
+ let slice=displayed.slice(page*limit,(page+1)*limit);
+ $('rows').innerHTML=slice.map((r,i)=>'<tr><td><strong>'+esc(r.person)+'</strong><small>'+esc([year(r.birth)||'?',year(r.death)||'?'].join(' – '))+' · '+esc(r.ref)+'</small></td><td>'+esc(r.tag)+'<small>'+esc(r.date)+'</small></td><td class="detail">'+(active==='all'?'<span class="badge">'+esc(ruleFor(r.rule)?.[1]||r.rule)+'</span><br>':'')+esc(r.detail)+(r.place&&r.place!==r.detail?'<small>'+esc(r.place)+'</small>':'')+'</td><td>'+(r.status==='absent'?'<span class="status-note">Not detected</span>':'<button class="check '+(r.status==='complete'?'done':'')+'" data-row="'+i+'">'+(r.status==='complete'?'✓ Undo':'✓ Complete')+'</button>')+'</td></tr>').join('');
+ $('empty').style.display=slice.length?'none':'flex';$('emptyUpload').style.display=data?'none':'inline-flex';$('demo').style.display=data?'none':'inline-flex';$('empty').querySelector('h3').textContent=data?'Nothing to review here':'Ready when you are';$('empty').querySelector('p').textContent=data?'No items match the current filters. Try another cleanup list or status.':'Upload a GEDCOM from Family Tree Maker to generate your first cleanup lists.';
+ $('prev').disabled=page===0;$('next').disabled=(page+1)*limit>=displayed.length;$('export').disabled=!displayed.length;$('backup').disabled=!data||state.demo;
+ setText('range',displayed.length?number(page*limit+1)+'–'+number(Math.min((page+1)*limit,displayed.length))+' of '+number(displayed.length)+' items':'0 items');
+}
+function switchRule(id){active=id;status='open';page=0;$('search').value='';render()}
+$('categories').onclick=e=>{let b=e.target.closest('[data-rule]');if(b)switchRule(b.dataset.rule)};
+$('tabs').onclick=e=>{let b=e.target.closest('[data-status]');if(b){status=b.dataset.status;page=0;render()}};
+$('search').oninput=()=>{page=0;render()};$('sort').onchange=()=>{page=0;render()};$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+$('rows').onclick=e=>{let b=e.target.closest('[data-row]');if(!b)return;let i=displayed[page*limit+Number(b.dataset.row)];if(!i)return;let done=i.status!=='complete';state.history[i.key]={...state.history[i.key],complete:done,absent:false,item:i,changedAt:new Date().toISOString()};save();render();toast(done?'Marked complete in TreeSweeper. Re-import to check.':'Returned to open list.')};
+for(let id of ['uploadTop','uploadSide','emptyUpload'])$(id).onclick=()=>$('file').click();
+async function importText(text,name,demo=false){let data=parseGedcom(text);if(data.encoding&&/ANSEL/i.test(data.encoding))throw Error('ANSEL encoding is not supported. Export a UTF-8 GEDCOM from FTM.');if(demo||state.demo)state=initial();let previous=current();state.data=data;state.file={name,date:new Date().toISOString()};state.demo=demo;reconcile(current(),previous);active='all';status='open';page=0;$('search').value='';save();render();toast(number(data.people)+' people scanned · '+number(data.issues.length)+' built-in review items'+(data.invalid?' · '+data.invalid+' unreadable lines':'')+'.')}
+$('file').onchange=async()=>{let file=$('file').files[0];if(!file)return;try{if(state.data&&!state.demo&&!confirm('Import an updated GEDCOM from the same family tree? This retains your saved review history.'))return;setText('fileStatus','Scanning GEDCOM…');toast('Reading and scanning GEDCOM…');await new Promise(r=>setTimeout(r,30));let buf=await file.arrayBuffer(),bytes=new Uint8Array(buf);let encoding=bytes[0]===255&&bytes[1]===254?'utf-16le':bytes[0]===254&&bytes[1]===255?'utf-16be':'utf-8';let text=new TextDecoder(encoding,{fatal:true}).decode(buf);await importText(text,file.name)}catch(e){toast('Import failed: '+e.message+' Your previous tree is unchanged.');render()}finally{$('file').value=''}};
+$('demo').onclick=()=>importText(`0 HEAD
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Eleanor_Mae /Wells/
+1 BIRT
+2 DATE 12 MAR 1870
+2 PLAC Franklin, Johnson, Indiana, USA
+1 DEAT
+2 DATE 1932
+1 BURI
+2 PLAC Greenlawn Cemetery, Franklin, Johnson County, Indiana, USA
+2 SOUR @S1@
+3 DATA
+4 TEXT https://example.org/memorial/123
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Samuel /Wells/
+1 BIRT
+2 DATE 1892
+2 PLAC Indianapolis, Marion, Indiana, USA
+0 @I3@ INDI
+1 NAME Alice /Bennett/
+1 BIRT
+2 DATE 1880
+2 SOUR @S1@
+1 DEAT
+2 DATE 1950
+0 @F1@ FAM
+1 WIFE @I1@
+1 CHIL @I2@
+1 MARR
+2 DATE 1889
+0 @S1@ SOUR
+1 TITL Sample record
+0 TRLR`,'Sample family.ged',true);
+function download(name,data,type){const u=URL.createObjectURL(new Blob([data],{type}));let a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('export').onclick=()=>{let safe=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};let lines=[['Person','Birth','Death','GEDCOM reference','Cleanup type','Fact','Date','Place','Detail','Status'],...displayed.map(r=>[r.person,r.birth,r.death,r.ref,ruleFor(r.rule)?.[1],r.tag,r.date,r.place,r.detail,r.status])];download('TreeSweeper-cleanup.csv','\uFEFF'+lines.map(r=>r.map(safe).join(',')).join('\r\n'),'text/csv;charset=utf-8')};
+$('backup').onclick=()=>download('TreeSweeper-progress.json',JSON.stringify({format:'treesweeper-1',state}), 'application/json');
+$('restore').onclick=()=>$('backupFile').click();$('backupFile').onchange=async()=>{try{let f=$('backupFile').files[0];if(!f)return;let x=JSON.parse(await f.text());if(x.format!=='treesweeper-1'||!x.state||!Array.isArray(x.state.custom)||!x.state.history||!Array.isArray(x.state.data?.issues)||!Array.isArray(x.state.data?.entities))throw Error('Not a valid TreeSweeper backup');if(!confirm('Restore this backup and replace the current TreeSweeper data and progress?'))return;state=x.state;state.demo=false;active='all';status='open';page=0;save();render();toast('Backup restored')}catch(e){toast('Restore failed: '+e.message)}finally{$('backupFile').value=''}};
+$('customBtn').onclick=()=>$('customDialog').showModal();$('help').onclick=()=>$('helpDialog').showModal();document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+$('scope').onchange=()=>{$('fact').disabled=$('scope').value==='person';if($('fact').disabled)$('fact').value='';$('field').value=$('scope').value==='person'?'person':'place'};
+$('op').onchange=()=>{$('term').disabled=['blank','noSource','noSpouse'].includes($('op').value)};
+$('customForm').onsubmit=e=>{e.preventDefault();let op=$('op').value,term=$('term').value.trim(),scope=$('scope').value;if(!['blank','noSource','noSpouse'].includes(op)&&!term){toast('Enter a comparison value.');return}if(['before','after'].includes(op)&&!/^[0-9]{4}$/.test(term)){toast('Enter a four-digit year.');return}if(op==='noSource'&&scope!=='fact'||op==='noSpouse'&&scope!=='person'){toast('Choose the appropriate search scope.');return}
+ let r={id:'custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:$('customName').value.trim(),scope,fact:$('fact').value.trim(),field:$('field').value,op,term,description:[scope==='fact'?'Facts':'People',$('fact').value,$('field').selectedOptions[0].textContent,$('op').selectedOptions[0].textContent,term].filter(Boolean).join(' · ')};if(!r.name)return;state.custom.push(r);save();$('customDialog').close();$('customForm').reset();$('fact').disabled=false;$('term').disabled=false;switchRule(r.id);toast('Custom cleanup list saved.')};
+function ask(q){let v=norm(q),id=null;if(/county/.test(v)&&/(without|no |missing|not contain)/.test(v))id='county';else if(/underscore/.test(v))id='underscore';else if(/(no |without |missing |unsourced|lack).*(source|citation)|unsourced/.test(v)){if(/burial|birth|death|marriage|census|residence/.test(v)){let f=v.match(/burial|birth|death|marriage|census|residence/)[0];let name=f[0].toUpperCase()+f.slice(1)+' facts without sources';let found=state.custom.find(r=>r.name===name&&r.op==='noSource');if(!found){found={id:'query-'+f+'-unsourced',name,scope:'fact',fact:f,field:'place',op:'noSource',term:'',description:'Facts of type '+f+' with no direct citation.'};state.custom.push(found);save()}id=found.id}else id='source'}else if(/missing spouse|without spouse|no spouse/.test(v))id='spouse';else if(/duplicate/.test(v))id='duplicate';else if(/missing birth|no birth|without birth/.test(v))id='birth';else if(/death before birth/.test(v))id='death';else if(/url|https/.test(v))id='url';
+ if(id){switchRule(id);setText('answer','Opened '+ruleFor(id)[1]+'. '+(state.data?number(displayed.length)+' open items.':'Import a GEDCOM to see results.'));document.querySelector('.work').scrollIntoView({behavior:'smooth',block:'start'});}else{setText('answer','This local question search does not understand that request. Use Create custom list to specify the exact criteria.');$('customDialog').showModal();$('customName').value=q}}
+$('askForm').onsubmit=e=>{e.preventDefault();let q=$('question').value.trim();if(q)ask(q)};document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('question').value=b.dataset.q;ask(b.dataset.q)});
+render();(async()=>{try{db=await openDB();let saved=await load();if(saved){state=saved;render()}}catch(e){toast('Browser storage is unavailable. Back up your progress before closing.')}})();
+
+</script></body></html>
